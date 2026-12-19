@@ -1,0 +1,51 @@
+dataset:
+  name: ehrshot
+  label_names: [AMI, PANCAN, Hypertension, Hyperlipidaemia]
+
+data:
+  processed_dir: data/ehrshot/processed
+  n_blocks: 3
+
+model:
+  num_features: 26
+  num_classes: 4
+  lstm_hidden: 16
+  lstm_layers: 1
+  gin_dims: [32, 16]
+  latent_dim: 8
+  k_neighbors: 5
+  graph_rank: 4
+  dropout: 0.1
+  pool_clusters: 8
+  node_readout_dim: 2
+  alpha_init: 0.2
+  node_pool_dim: 32
+  classifier_dims: [32]
+
+loss:
+  gamma_neg: 3
+  gamma_pos: 1
+  asl_clip: 0.0
+  alpha_contrast: 0.1
+  tau: 0.5
+  node_drop: 0.1
+  edge_drop: 0.1
+  lambda_reg: 0.003
+  mu_struct: 0.001
+  struct_decay: 0.95
+  struct_decay_start: 50
+  vgae_weight: 0.3
+  vgae_context: 4
+  beta_vgae: 1.0
+  kl_anneal_epochs: 10
+
+training:
+  batch_size: 64
+  grad_accum: 4
+  lr: 0.001
+  weight_decay: 1.0e-04
+  clip_norm: 2.0
+  max_epochs: 150
+  patience: 30
+  min_select_epoch: 10
+  lr_patience: 12
